@@ -15,12 +15,30 @@ public class Student {
     @Column(nullable = false)
     private String name;
 
-    private String mobile;
+    @Column(name = "roll_no", nullable = false, unique = true)
+    private String rollNo;
+    
+    
+    @Column(nullable = false)
+    private String phone;
 
-    private String address;
+    
+    @Column(nullable = false)
+    private String department;
+
+    private Double marks;
 
     private LocalDate dateOfBirth;
 
+    private LocalDate createdAt;
+
+
+
+    @PrePersist
+    public void setCreatedAt() {
+        this.createdAt = LocalDate.now();
+    }
+    
     @OneToOne
     @JoinColumn(name = "user_id")
     private User user;
@@ -32,66 +50,93 @@ public class Student {
     public Student() {
     }
 
-    public Student(String name, String mobile, String address, LocalDate dateOfBirth) {
+    public Student(String name,String rollNo, LocalDate dateOfBirth,String phone,String department, Double marks) {
         this.name = name;
-        this.mobile = mobile;
-        this.address = address;
+        this.phone = phone;
+        this.department = department;
+        this.marks = marks;
         this.dateOfBirth = dateOfBirth;
     }
 
-    public Long getStudentId() {
-        return studentId;
-    }
+	public Long getStudentId() {
+		return studentId;
+	}
 
-    public void setStudentId(Long studentId) {
-        this.studentId = studentId;
-    }
+	public void setStudentId(Long studentId) {
+		this.studentId = studentId;
+	}
 
-    public String getName() {
-        return name;
-    }
+	public String getName() {
+		return name;
+	}
 
-    public void setName(String name) {
-        this.name = name;
-    }
+	public void setName(String name) {
+		this.name = name;
+	}
 
-    public String getMobile() {
-        return mobile;
-    }
+	public String getPhone() {
+		return phone;
+	}
 
-    public void setMobile(String mobile) {
-        this.mobile = mobile;
-    }
+	public void setPhone(String phone) {
+		this.phone = phone;
+	}
 
-    public String getAddress() {
-        return address;
-    }
+	public String getDepartment() {
+		return department;
+	}
 
-    public void setAddress(String address) {
-        this.address = address;
-    }
+	public void setDepartment(String department) {
+		this.department = department;
+	}
 
-    public LocalDate getDateOfBirth() {
-        return dateOfBirth;
-    }
+	public Double getMarks() {
+		return marks;
+	}
 
-    public void setDateOfBirth(LocalDate dateOfBirth) {
-        this.dateOfBirth = dateOfBirth;
-    }
+	public void setMarks(Double marks) {
+		this.marks = marks;
+	}
 
-    public User getUser() {
-        return user;
-    }
+	public LocalDate getDateOfBirth() {
+		return dateOfBirth;
+	}
 
-    public void setUser(User user) {
-        this.user = user;
-    }
+	public void setDateOfBirth(LocalDate dateOfBirth) {
+		this.dateOfBirth = dateOfBirth;
+	}
 
-    public Course getCourse() {
-        return course;
-    }
+	public User getUser() {
+		return user;
+	}
 
-    public void setCourse(Course course) {
-        this.course = course;
-    }
+	public void setUser(User user) {
+		this.user = user;
+	}
+
+	public Course getCourse() {
+		return course;
+	}
+
+	public void setCourse(Course course) {
+		this.course = course;
+	}
+
+	public String getRollNo() {
+		return rollNo;
+	}
+
+	public void setRollNo(String rollNo) {
+		this.rollNo = rollNo;
+	}
+
+	public LocalDate getCreatedAt() {
+		return createdAt;
+	}
+
+	public void setCreatedAt(LocalDate createdAt) {
+		this.createdAt = createdAt;
+	}
+    
+
 }

@@ -1,63 +1,47 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
-<!DOCTYPE html>
-<html>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<div class="container">
 
-<head>
+<a class="navbar-brand" href="${pageContext.request.contextPath}/">
+<i class="fa-solid fa-graduation-cap"></i>
+Student Management System
+</a>
 
-<meta charset="UTF-8">
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
 
-<title>Student Management System</title>
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto align-items-lg-center">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<c:choose>
+<c:when test="${not empty sessionScope.user}">
 
-</head>
+    <c:if test="${sessionScope.user.role == 'ADMIN'}">
+        <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/admin-dashboard">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/view-students">Students</a></li>
+        <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/view-courses">Courses</a></li>
+    </c:if>
 
-<body class="bg-light">
+    <c:if test="${sessionScope.user.role == 'STUDENT'}">
+        <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/student-dashboard">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/profile">Profile</a></li>
+        <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/course">My Course</a></li>
+    </c:if>
 
-<!-- Include Navbar -->
-<jsp:include page="navbar.jsp"/>
+    <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/logout">Logout</a></li>
 
-<div class="container mt-5">
+</c:when>
+<c:otherwise>
+    <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/login">Login</a></li>
+    <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/register">Register</a></li>
+</c:otherwise>
+</c:choose>
 
-    <div class="row justify-content-center">
-
-        <div class="col-md-8">
-
-            <div class="card shadow-lg">
-
-                <div class="card-header bg-primary text-white text-center">
-
-                    <h2>Student Management System</h2>
-
-                </div>
-
-                <div class="card-body text-center">
-
-                    <h4>Welcome</h4>
-
-                    <p>
-                        Student Registration and Course Management System
-                    </p>
-
-                    <a href="/login" class="btn btn-success me-2">
-                        Login
-                    </a>
-
-                    <a href="/register" class="btn btn-primary">
-                        Register
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
+</ul>
 </div>
 
-</body>
-</html>
+</div>
+</nav>

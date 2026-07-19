@@ -63,4 +63,29 @@ public class UserService {
 	        return userRepo.existsByEmail(email);
 	    }
 
+//	     forgot password
+	    	 public boolean updatePassword(String username, String newPassword) {
+
+	    		    return userRepo.findByUsername(username)
+	    		            .map(user -> {
+	    		                user.setPassword(newPassword);
+	    		                userRepo.save(user);
+	    		                return true;
+	    		            })
+	    		            .orElse(false);
+	    		}
+	    	 
+
+	   public User login(String username, String password) {
+
+	    	        User user = userRepo.findByUsername(username).orElse(null);
+
+	    	        if (user != null && user.getPassword().equals(password)) {
+	    	            return user;
+	    	        }
+
+	    	        return null;
+	    	    }
+
+
 	}

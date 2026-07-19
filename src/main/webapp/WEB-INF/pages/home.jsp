@@ -446,11 +446,11 @@ data-bs-target="#menu">
 </li>
 
 <li class="nav-item">
-<a href="/login2" class="btn-login-outline">Login</a>
+<a href="/login" class="btn-login-outline">Login</a>
 </li>
 
 <li class="nav-item">
-<a href="/register3" class="btn-register">Register</a>
+<a href="/register" class="btn-register">Register</a>
 </li>
 
 </ul>

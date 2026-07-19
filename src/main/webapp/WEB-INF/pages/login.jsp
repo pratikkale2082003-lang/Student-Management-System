@@ -243,7 +243,7 @@ ${sessionScope.success}
 <c:remove var="success" scope="session"/>
 </c:if>
 
-<form action="/login2" method="post" onsubmit="loading()">
+<form action="/login" method="post" onsubmit="loading()">
 
 <div class="input-group">
 

@@ -41,10 +41,14 @@ public class StudentService {
 		    return studentrepo.save(student);   
 		   
 	   }
-		    // Delete Student
-	   public void deleteStudent(Long id) {
-	        studentrepo.deleteById(id);
-	    }
+	// Delete Student
+		   public void deleteStudent(Long id) {
+
+			    studentrepo.deleteById(id);
+
+			}
+		   
+	   
 	// Find By Name
 	    public List<Student> findByName(String name) {
 	        return studentrepo.findByName(name);
@@ -59,5 +63,31 @@ public class StudentService {
 	    public List<Student> findByCourseName(String courseName) {
 	        return studentrepo.findByCourseCourseName(courseName);
 	    }
+
+
+	    public boolean existsByRollNo(String rollNo) {
+	        return studentrepo.existsByRollNo(rollNo);
+	    }
+	    
+//	    search student
+	    public List<Student> searchStudent(String name) {
+	        return studentrepo.findByNameContainingIgnoreCase(name);
+	    }
+	    
+	    // Daily Student Report
+	    public List<Student> getTodayStudents() {
+
+	        return studentrepo.getTodayStudents();
+
+	    }
+
+
+	    // Monthly Student Report
+	    public List<Student> getMonthlyStudents() {
+
+	        return studentrepo.getMonthlyStudents();
+
+	    }
+
 	   
 }

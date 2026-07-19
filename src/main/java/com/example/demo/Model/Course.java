@@ -1,5 +1,6 @@
 package com.example.demo.Model;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.persistence.*;
@@ -21,6 +22,9 @@ public class Course {
 
     private String description;
 
+    
+    private LocalDate createdDate = LocalDate.now();
+    
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Student> students;
 
@@ -81,4 +85,14 @@ public class Course {
     public void setStudents(List<Student> students) {
         this.students = students;
     }
+
+	public LocalDate getCreatedDate() {
+		return createdDate;
+	}
+
+	public void setCreatedDate(LocalDate createdDate) {
+		this.createdDate = createdDate;
+	}
+    
+    
 }
